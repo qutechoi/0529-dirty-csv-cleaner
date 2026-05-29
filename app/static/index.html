@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dirty.csv Cleaner</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">CSV cleanup utility</p>
+        <h1>Turn <code>dirty.csv</code> into <code>cleaned.csv</code></h1>
+        <p class="subtitle">
+          Upload a messy CSV, preview normalized data, inspect the cleanup report,
+          then download a tidy <code>cleaned.csv</code> file.
+        </p>
+      </section>
+
+      <section class="card upload-card" aria-labelledby="upload-title">
+        <h2 id="upload-title">Upload dirty.csv</h2>
+        <form id="upload-form">
+          <label class="drop-zone" for="csv-file">
+            <span class="drop-zone__icon">⇪</span>
+            <span class="drop-zone__text">Choose a CSV file</span>
+            <span id="file-name" class="drop-zone__hint">No file selected</span>
+          </label>
+          <input id="csv-file" type="file" name="file" accept=".csv,text/csv" required />
+          <button id="clean-button" type="submit">Clean CSV</button>
+        </form>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Result</p>
+            <h2>Preview cleaned data</h2>
+          </div>
+          <button id="download-button" type="button">Download cleaned.csv</button>
+        </div>
+
+        <div id="report" class="report-grid" aria-label="Cleanup report"></div>
+
+        <div class="table-wrap">
+          <table id="preview-table"></table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
