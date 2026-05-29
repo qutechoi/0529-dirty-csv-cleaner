@@ -3,44 +3,78 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>dirty.csv Cleaner</title>
+    <title>Agentic CSV Cleaner</title>
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
     <main class="shell">
       <section class="hero">
-        <p class="eyebrow">CSV cleanup utility</p>
-        <h1>Turn <code>dirty.csv</code> into <code>cleaned.csv</code></h1>
+        <p class="eyebrow">Human-in-the-loop data cleaning</p>
+        <h1>Let an agent inspect, plan, and clean your CSV</h1>
         <p class="subtitle">
-          Upload a messy CSV, preview normalized data, inspect the cleanup report,
-          then download a tidy <code>cleaned.csv</code> file.
+          Upload <code>dirty.csv</code>. The agent profiles quality issues, proposes a reviewable cleaning plan,
+          applies only the selected steps, and exports both <code>cleaned.csv</code> and <code>recipe.json</code>.
         </p>
       </section>
 
       <section class="card upload-card" aria-labelledby="upload-title">
-        <h2 id="upload-title">Upload dirty.csv</h2>
+        <h2 id="upload-title">1. Upload and analyze</h2>
         <form id="upload-form">
           <label class="drop-zone" for="csv-file">
             <span class="drop-zone__icon">⇪</span>
-            <span class="drop-zone__text">Choose a CSV file</span>
+            <span class="drop-zone__text">Choose dirty.csv</span>
             <span id="file-name" class="drop-zone__hint">No file selected</span>
           </label>
           <input id="csv-file" type="file" name="file" accept=".csv,text/csv" required />
-          <button id="clean-button" type="submit">Clean CSV</button>
+          <button id="analyze-button" type="submit">Analyze CSV</button>
         </form>
         <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section id="analysis" class="results" hidden>
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Agent analysis</p>
+            <h2>2. Review the proposed cleaning plan</h2>
+          </div>
+          <button id="apply-button" type="button">Apply selected steps</button>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <span>Data quality before</span>
+            <strong id="quality-before">—</strong>
+          </div>
+          <p id="plan-summary">—</p>
+        </div>
+
+        <div id="profile-report" class="report-grid" aria-label="Dataset profile"></div>
+
+        <h3>Reviewable recipe</h3>
+        <div id="plan-steps" class="plan-steps"></div>
       </section>
 
       <section id="results" class="results" hidden>
         <div class="toolbar">
           <div>
-            <p class="eyebrow">Result</p>
-            <h2>Preview cleaned data</h2>
+            <p class="eyebrow">Cleaned output</p>
+            <h2>3. Preview, explain, and export</h2>
           </div>
-          <button id="download-button" type="button">Download cleaned.csv</button>
+          <div class="button-row">
+            <button id="download-csv-button" type="button">Download cleaned.csv</button>
+            <button id="download-recipe-button" type="button">Download recipe.json</button>
+          </div>
         </div>
 
-        <div id="report" class="report-grid" aria-label="Cleanup report"></div>
+        <div class="score-card success-card">
+          <div>
+            <span>Data quality after</span>
+            <strong id="quality-after">—</strong>
+          </div>
+          <p id="change-summary">—</p>
+        </div>
+
+        <div id="result-report" class="report-grid" aria-label="Cleaning report"></div>
 
         <div class="table-wrap">
           <table id="preview-table"></table>

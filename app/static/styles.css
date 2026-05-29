@@ -37,7 +37,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
   line-height: 1.08;
 }
@@ -137,6 +138,12 @@ button {
   box-shadow: 0 10px 24px rgba(23, 32, 51, 0.2);
 }
 
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 button:disabled {
   cursor: wait;
   opacity: 0.55;
@@ -191,6 +198,91 @@ button:disabled {
   font-size: 1.45rem;
 }
 
+.score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(72, 111, 255, 0.18);
+  border-radius: 22px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(72, 111, 255, 0.1), rgba(255, 255, 255, 0.75));
+}
+
+.score-card span {
+  display: block;
+  color: #66738a;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.score-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 2.4rem;
+  letter-spacing: -0.06em;
+}
+
+.score-card p {
+  max-width: 620px;
+  margin: 0;
+  color: #536076;
+  line-height: 1.5;
+}
+
+.success-card {
+  border-color: rgba(21, 127, 59, 0.2);
+  background: linear-gradient(135deg, rgba(21, 127, 59, 0.1), rgba(255, 255, 255, 0.75));
+}
+
+.plan-steps {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 24px;
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #dbe3f0;
+  border-radius: 18px;
+  padding: 16px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.step-card input {
+  width: 18px;
+  height: 18px;
+  accent-color: #486fff;
+}
+
+.step-index {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: #254fe4;
+  font-weight: 900;
+}
+
+.step-card strong,
+.step-card small,
+.step-card code {
+  display: block;
+}
+
+.step-card small {
+  margin: 5px 0 8px;
+  color: #66738a;
+  line-height: 1.4;
+}
+
 .table-wrap {
   overflow: auto;
   border: 1px solid #dbe3f0;
@@ -224,7 +316,8 @@ tr:last-child td {
 }
 
 @media (max-width: 720px) {
-  .toolbar {
+  .toolbar,
+  .score-card {
     align-items: flex-start;
     flex-direction: column;
   }
